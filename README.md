@@ -175,6 +175,43 @@ This project uses magefile to build. The default target is build.
 > go run mage.go <target>
 ```
 
+## Updating the embedded system-agent
+
+The `System Agent Upgrade` workflow updates `github.com/rancher/system-agent`
+to a published stable or release-candidate tag, runs `go mod tidy`, and opens a
+pull request containing any `go.mod` and `go.sum` changes. Dispatch the workflow
+from `main` and set `target_branch` to the Wins branch that should receive the
+pull request. The workflow must be present on the default branch before it can
+be dispatched. If the dependency files do not change, no branch or pull request
+is created.
+
+For example, a release workflow in another repository can invoke it with:
+
+```sh
+gh workflow run system-agent-upgrade.yml \
+  --repo rancher/wins \
+  --ref main \
+  -f target_branch=release/v2.16 \
+  -f system_agent_version=v0.16.0 \
+  -f source_url=https://github.com/rancher/system-agent/releases/tag/v0.16.0
+```
+
+`system_agent_version` is required and must be a `vX.Y.Z` or `vX.Y.Z-rc.N`
+tag. `target_branch` defaults to `main` and must name an existing Wins branch.
+`source_url` and `source_author` are optional and are included in the PR for
+provenance. Downgrades are allowed, and each dispatch creates a separate PR
+when dependency files change, even if another PR for that version is already
+open. The calling workflow must authenticate with `actions: write` permission
+on `rancher/wins` to dispatch workflows. The target repository must have
+GitHub auto-merge enabled; the workflow enables squash auto-merge on each new
+pull request, which merges once required checks and reviews pass.
+
+The receiving workflow uses OIDC to read the GitHub App ID and private key at
+`secret/data/github/repo/${{ github.repository }}/github/app-credentials`. The
+App must be installed on the repository and have contents and pull-request
+write permissions. These Vault and App settings are prerequisites; they are not
+provisioned by this repository workflow.
+
 ## Testing
 
 There are not any Docker-in-Docker supported Windows images for now, `rancher/wins` has to separate the validation test
