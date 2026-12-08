@@ -197,7 +197,7 @@ jobs:
               '<!-- Attach screenshot or video of the changes and eventual comparison if you find it necessary -->',
               'Not applicable to this dependency-only update.'
             )
-            body = body.replace('Issue: No linked tracking issue (automated dependency update).', `Issue: No linked tracking issue (automated dependency update).\n\n${sourceDetails.join('\n\n')}`)
+            body = body.replace('Issue: No linked tracking issue (automated dependency update).', () => `Issue: No linked tracking issue (automated dependency update).\n\n${sourceDetails.join('\n\n')}`)
 
             const { data: pullRequest } = await github.rest.pulls.create({
               title: `[${BASE_BRANCH}] update system-agent to ${SYSTEM_AGENT_VERSION}`,
