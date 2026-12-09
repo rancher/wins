@@ -1,0 +1,12 @@
+NOTICE
+
+This product includes CSI Proxy from the Kubernetes CSI project:
+https://github.com/kubernetes-csi/csi-proxy
+
+Component:      CSI Proxy
+Version:        v1.1.3
+Source commit:  0211feaf25cd165167e86dda8d2782876647d257
+Upstream:       https://github.com/kubernetes-csi/csi-proxy
+License:        Apache License, Version 2.0 (see the LICENSE file in this distribution)
+
+Apache License, Version 2.0: http://www.apache.org/licenses/LICENSE-2.0
