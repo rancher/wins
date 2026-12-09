@@ -286,5 +286,5 @@ jobs:
           gh workflow run updatecli.yml \
             --repo rancher/rancher \
             --ref "${{ steps.rancher-ref.outputs.rancher_ref }}" \
-            -f target=wins-system-agent \
+            -f target=wins \
             -f tag="${GITHUB_REF_NAME}"
