@@ -46,7 +46,7 @@ permissions:
 
 jobs:
   call-workflow:
-    uses: rancher/renovate-config/.github/workflows/renovate-vault.yml@f1f302ad1fbfdd3dde0e32a1dc2e941485118532 # v1.0.4
+    uses: rancher/renovate-config/.github/workflows/renovate-vault.yml@126c4547b8c89aff477a55570651ba809eef71af # v1.0.19
     with:
       configMigration: ${{ inputs.configMigration || 'true' }}
       logLevel: ${{ inputs.logLevel || 'info' }}
