@@ -44,11 +44,12 @@ run_tagger() {
 
 assert_tag_points_to_ref() {
   local tag="$1"
+  local branch="${2:-main}"
   local tag_commit
   local ref_commit
   tag_commit="$(git -C "$runner_repo" rev-parse "${tag}^{commit}")"
-  ref_commit="$(git -C "$source_repo" rev-parse main)"
-  test "$tag_commit" = "$ref_commit" || fail "$tag does not point to main"
+  ref_commit="$(git -C "$source_repo" rev-parse "$branch")"
+  test "$tag_commit" = "$ref_commit" || fail "$tag does not point to $branch"
 }
 
 setup_repo v0.17.0
@@ -91,5 +92,15 @@ if run_tagger 'v0\.16\.' >"$tmpdir/invalid-output" 2>&1; then
 fi
 grep -q 'none match the supported format' "$tmpdir/invalid-output" ||
   fail "did not report missing supported tags"
+
+# The v2.16 release branch advances its own v0.16 RC series.
+setup_repo v0.16.1-rc.0
+git -C "$source_repo" branch -m release/v2.16
+git -C "$runner_repo" branch -m release/v2.16
+commit_to_branch release-change
+run_tagger 'v0\.16\.' origin release/v2.16
+test "$(git -C "$runner_repo" tag --list 'v0.16.1-rc.1')" = v0.16.1-rc.1 ||
+  fail "failed to create an RC tag for release/v2.16"
+assert_tag_points_to_ref v0.16.1-rc.1 release/v2.16
 
 echo "tag-rc-if-ref-changed tests passed"
