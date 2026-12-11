@@ -2,7 +2,7 @@ module github.com/rancher/wins
 
 go 1.26.10
 
-toolchain go1.26.11
+toolchain go1.26.12
 
 // replacements to match embedded system-agent
 replace (
