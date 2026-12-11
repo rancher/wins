@@ -55,12 +55,12 @@ require (
 	github.com/mattn/go-colorable v0.1.15
 	github.com/pkg/errors v0.9.1
 	github.com/rancher/rancher/pkg/plan v0.0.0-20260828155108-93802792d0f6
-	github.com/rancher/system-agent v0.16.0
+	github.com/rancher/system-agent v0.16.1-rc.2
 	github.com/sirupsen/logrus v1.10.0
 	github.com/urfave/cli/v2 v2.27.7
 	go.yaml.in/yaml/v3 v3.0.5 // indirect
 	golang.org/x/sync v0.25.0 // indirect
-	golang.org/x/sys v0.50.0
+	golang.org/x/sys v0.51.0
 	google.golang.org/grpc v1.83.2 // indirect
 	k8s.io/api v0.37.1
 	k8s.io/apimachinery v0.37.1
