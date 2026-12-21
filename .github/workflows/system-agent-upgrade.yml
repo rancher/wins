@@ -14,7 +14,7 @@ on:
         default: main
       source_author:
         type: string
-        description: "Optional username of the source for this workflow run"
+        description: "Optional author of the source for this workflow run"
         required: false
       source_url:
         type: string
@@ -52,11 +52,6 @@ jobs:
 
           if [[ ! "$SYSTEM_AGENT_VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-rc\.[0-9]+)?$ ]]; then
             echo "::error::system_agent_version must be a stable or release-candidate tag, such as v0.16.0 or v0.16.0-rc.3."
-            exit 1
-          fi
-
-          if [[ -n "$INPUT_SOURCE_AUTHOR" && ! "$INPUT_SOURCE_AUTHOR" =~ ^[A-Za-z0-9]([A-Za-z0-9-]{0,37}[A-Za-z0-9])?$ ]]; then
-            echo "::error::source_author must be a GitHub username."
             exit 1
           fi
 
@@ -123,8 +118,8 @@ jobs:
         shell: bash
         run: |
           branch="githubaction-system-agent-upgrade-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git config user.name "github-actions[bot]"
+          git config user.email "119870437+renovate-rancher[bot]@users.noreply.github.com"
+          git config user.name "renovate-rancher[bot]"
           git switch --create "$branch"
           git add -- go.mod go.sum
           git commit -m "Update system-agent to ${SYSTEM_AGENT_VERSION}" \
@@ -173,7 +168,7 @@ jobs:
               sourceDetails.push(`Source URL: ${escapeMarkdown(INPUT_SOURCE_URL)}`)
             }
             if (INPUT_SOURCE_AUTHOR) {
-              sourceDetails.push(`Source author: @${INPUT_SOURCE_AUTHOR}`)
+              sourceDetails.push(`Source author: ${escapeMarkdown(INPUT_SOURCE_AUTHOR)}`)
             }
 
             body = body.replace('Issue:', 'Issue: No linked tracking issue (automated dependency update).')
